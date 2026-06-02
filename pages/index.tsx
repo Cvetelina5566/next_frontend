@@ -5,9 +5,9 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from "next/router";
 
-// Това е примерна функция за тестване. По-долу ще я свържем с реалния бекенд.
+
 function getTheatres() {
-  // За момента връщаме тестови данни, за да видим дизайна веднага
+
   return [
     { id: 1, name: "Народен театър 'Иван Вазов'", location: "София, Център", image: "/images/naroden.jpg" },
     { id: 2, name: "Сатиричен театър 'Алеко Константинов'", location: "София, ул. Стефан Караджа", image: "/images/satira.jpg" },
@@ -51,7 +51,6 @@ export default function HomePage() {
               </button>
             </Link>
             <>
-              <p>Не сте логнати.</p>
 
               <button
                 className="btn btn-primary"

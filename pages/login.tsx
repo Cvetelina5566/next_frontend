@@ -21,7 +21,7 @@ export default function LoginPage() {
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_URL}/auth/login/`, {
+      const response = await fetch(`${API_URL}/api/login/`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -105,9 +105,8 @@ export default function LoginPage() {
           <form onSubmit={handleSubmit}>
             <div className="mb-3">
               <label className="form-label">
-                Имейл
+                Имейл   <></> 
               </label>
-
               <input
                 type="email"
                 className="form-control form-control-lg"
@@ -120,7 +119,7 @@ export default function LoginPage() {
 
             <div className="mb-4">
               <label className="form-label">
-                Парола
+                Парола <></>
               </label>
 
               <input
