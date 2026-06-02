@@ -51,7 +51,7 @@ export default function HomePage() {
           {/* Меню с линкове */}
           <div className="flex items-center gap-6">
             <Link href="/theatres" className="text-sm font-medium hover:text-red-600 transition">Театри</Link>
-            <Link href="/productions" className="text-sm font-medium hover:text-red-600 transition">Постановки</Link>
+            <Link href="/plays/page" className="text-sm font-medium hover:text-red-600 transition">Постановки</Link>
             <Link href="/login" className="bg-red-600 text-white px-5 py-2.5 rounded-full text-sm font-semibold hover:bg-red-700 transition shadow-sm">
               <button
                 className="btn btn-danger"
