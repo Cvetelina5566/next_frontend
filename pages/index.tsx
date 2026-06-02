@@ -18,6 +18,7 @@ function getTheatres() {
 export default function HomePage() {
   const theatres = getTheatres();
   const router = useRouter();
+  const [isPr, setIsPr] = useState(false);
 
   const handleLogout = () => {
     localStorage.removeItem("access_token");
@@ -25,6 +26,15 @@ export default function HomePage() {
 
     router.push("/auth/login");
   };
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const prStatus = localStorage.getItem("is_pr");
+      if (prStatus === "true") {
+        setIsPr(true);
+      }
+    }
+  }, []);
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900">
@@ -59,7 +69,14 @@ export default function HomePage() {
                 Login
               </button>
             </>
-    </div>
+            {isPr && (
+              <Link href="/plays/new-play">
+                <button style={{ backgroundColor: "#22c55e", color: "white", padding: "10px 20px", border: "none", borderRadius: "5px", cursor: "pointer", fontWeight: "bold" }}>
+                  ➕ Създай ново представление
+                </button>
+              </Link>
+            )}
+          </div>
         </div >
       </nav >
 
@@ -111,8 +128,8 @@ export default function HomePage() {
           <p className="text-gray-600 flex items-center gap-2 mb-6">
             <span className="text-red-500">📍</span> {theatre.location}
           </p>
-          <Link href={`/theatres/${theatre.id}`} className="block w-full text-center bg-gray-50 text-gray-900 px-6 py-3.5 rounded-xl font-semibold hover:bg-red-50 hover:text-red-700 transition border border-gray-200 hover:border-red-200">
-            Виж програмата
+          <Link href={`/plays/${theatre.id}`} className="block w-full text-center bg-gray-50 text-gray-900 px-6 py-3.5 rounded-xl font-semibold hover:bg-red-50 hover:text-red-700 transition border border-gray-200 hover:border-red-200">
+            Виж повече
           </Link>
         </div>
       </div>
