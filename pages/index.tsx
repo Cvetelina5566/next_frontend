@@ -5,6 +5,14 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from "next/router";
 
+interface LatestPlay {
+  id: number;
+  title: string;
+  description: string;
+  date: string;
+  time: string;
+  price: number;
+}
 
 function getTheatres() {
 
@@ -19,6 +27,7 @@ export default function HomePage() {
   const theatres = getTheatres();
   const router = useRouter();
   const [isPr, setIsPr] = useState(false);
+  const [latestPlays, setLatestPlays] = useState<LatestPlay[]>([]);
 
   const handleLogout = () => {
     localStorage.removeItem("access_token");
@@ -34,6 +43,16 @@ export default function HomePage() {
         setIsPr(true);
       }
     }
+  }, []);
+
+  useEffect(() => {
+    // Взимаме само 3-те най-нови пиеси
+    fetch("http://127.0.0.1:8000/api/plays/latest/")
+      .then((res) => res.json())
+      .then((data) => {
+        if (Array.isArray(data)) setLatestPlays(data);
+      })
+      .catch((err) => console.error("Грешка при зареждане на нови пиеси:", err));
   }, []);
 
   return (
@@ -90,9 +109,11 @@ export default function HomePage() {
           Всички постановки, театри и билети на едно място. Твоето следващо незабравимо преживяване започва тук. Дипломна работа на Цветелина.
         </p>
         <div className="flex gap-4 justify-center">
-          <Link href="/theatres" className="bg-gray-900 text-white px-8 py-3.5 rounded-xl font-semibold hover:bg-gray-800 transition shadow">
-            Разгледай театрите
-          </Link>
+          <Link href="/plays/page">
+          <button className="bg-red-500 hover:bg-red-600 text-white font-bold py-3 px-8 rounded-lg transition text-lg">
+            Разгледай Афиша
+          </button>
+        </Link>
           <Link href="/about" className="bg-gray-100 text-gray-900 px-8 py-3.5 rounded-xl font-semibold hover:bg-gray-200 transition border border-gray-200">
             Научи повече
           </Link>
@@ -103,38 +124,45 @@ export default function HomePage() {
     {/* 3. СЕКЦИЯ С ТЕАТРИ */ }
     < main className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" >
       <div className="flex items-center justify-between mb-12">
-        <h2 className="text-4xl font-bold text-gray-950">Популярни театри</h2>
+        <h2 className="text-4xl font-bold text-gray-950">Наскоро добавени постановки</h2>
         <Link href="/theatres" className="text-red-600 font-medium hover:text-red-700 flex items-center gap-1.5 transition">
           Виж всички <span>→</span>
         </Link>
       </div>
 
   {/* Решетка (Grid) от картички */ }
-  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-    {theatres.map((theatre) => (
-      <div key={theatre.id} className="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden group hover:shadow-2xl transition-shadow duration-300">
-
-        {/* Снимка на театъра */}
-        <div className="relative h-64 bg-gray-200 overflow-hidden">
-          <div className="absolute inset-0 bg-gray-300 animate-pulse group-hover:scale-105 transition-transform duration-500" />
-          {/* Тук след време ще сложим реална <Image /> от Next */}
-        </div>
-
-        {/* Съдържание на картичката */}
-        <div className="p-8">
-          <h3 className="text-2xl font-bold text-gray-950 mb-2 group-hover:text-red-700 transition">
-            {theatre.name}
-          </h3>
-          <p className="text-gray-600 flex items-center gap-2 mb-6">
-            <span className="text-red-500">📍</span> {theatre.location}
-          </p>
-          <Link href={`/plays/${theatre.id}`} className="block w-full text-center bg-gray-50 text-gray-900 px-6 py-3.5 rounded-xl font-semibold hover:bg-red-50 hover:text-red-700 transition border border-gray-200 hover:border-red-200">
-            Виж повече
-          </Link>
-        </div>
+  <div className="grid grid-cols-1">
+    {latestPlays.length === 0 ? (
+          <p className="text-gray-400 text-center">Няма наскоро добавени постановки.</p>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {latestPlays.map((play) => (
+              <div key={play.id} className="bg-gray-800 rounded-lg p-6 border border-gray-700 hover:border-amber-500 transition duration-300 flex flex-col justify-between">
+                <div>
+                  <span className="bg-amber-500/10 text-amber-400 text-xs px-2.5 py-1 rounded-full font-semibold uppercase tracking-wider">Ново</span>
+                  <h3 className="text-xl font-bold mt-3 mb-2 text-white">{play.title}</h3>
+                  <p className="text-gray-400 text-sm line-clamp-2 mb-4">{play.description}</p>
+                </div>
+                
+                <div className="border-t border-gray-700 pt-4 mt-2 space-y-2">
+                  <div className="flex justify-between text-xs text-gray-400">
+                    <span>📅 {play.date}</span>
+                    <span>🕒 {play.time ? play.time.substring(0, 5) : "19:00"} ч.</span>
+                  </div>
+                  <div className="flex justify-between items-center pt-1">
+                    <span className="text-lg font-bold text-amber-400">{play.price} лв.</span>
+                    <Link href="/plays/page">
+                      <button className="text-xs bg-gray-700 hover:bg-amber-500 hover:text-gray-900 text-white font-bold py-1.5 px-3 rounded transition">
+                        Детайли
+                      </button>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
-    ))}
-  </div>
       </main >
 
     {/* 4. ДОЛНА ЛЕНТА (FOOTER) */ }
