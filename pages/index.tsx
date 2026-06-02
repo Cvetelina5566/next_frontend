@@ -125,7 +125,7 @@ export default function HomePage() {
     < main className = "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16" >
       <div className="flex items-center justify-between mb-12">
         <h2 className="text-4xl font-bold text-gray-950">Наскоро добавени постановки</h2>
-        <Link href="/theatres" className="text-red-600 font-medium hover:text-red-700 flex items-center gap-1.5 transition">
+        <Link href="/plays/page" className="text-red-600 font-medium hover:text-red-700 flex items-center gap-1.5 transition">
           Виж всички <span>→</span>
         </Link>
       </div>

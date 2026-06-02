@@ -24,6 +24,7 @@ export default function PlaysPage() {
 
         if (Array.isArray(data)) {
           setPlays(data);
+          setLoading(false);
         } else if (data.results && Array.isArray(data.results)) {
           setPlays(data.results);
         } else {
@@ -37,6 +38,31 @@ export default function PlaysPage() {
         setLoading(false);
       });
   }, []);
+
+  const handleBuyTicket = (performanceId: number) => {
+    fetch("http://127.0.0.1:8000/api/buy-ticket/", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        performance_id: performanceId,
+        quantity: 1, // Купуваме по 1 билет по подразбиране
+      }),
+    })
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.success) {
+          alert("🎉 " + data.message); // Показва съобщение за успех
+        } else {
+          alert("❌ Грешка: " + (data.error || "Нещо се обърка"));
+        }
+      })
+      .catch((err) => {
+        console.error(err);
+        alert("❌ Грешка при свързването с бекенда.");
+      });
+  };
 
   if (loading) {
     return (
@@ -76,7 +102,10 @@ export default function PlaysPage() {
                   </div>
                   <div className="flex justify-between items-center pt-2">
                     <span className="text-xl font-bold text-amber-400">{play.price || "0.00"} лв.</span>
-                    <button className="bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold py-2 px-4 rounded transition text-sm">
+                    <button 
+                      className="bg-amber-500 hover:bg-amber-600 text-gray-900 font-bold py-2 px-4 rounded transition text-sm"
+                      onClick={() => handleBuyTicket(play.id)}
+                    >
                       Купи Билет
                     </button>
                   </div>
